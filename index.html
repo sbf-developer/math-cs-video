@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>The Atlas of Mathematics and Computer Science</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #081018; }
+      body { font-family: Arial, Helvetica, sans-serif; color: #f5f2e8; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #081018; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .scene-bg { position: absolute; inset: 0; background: #081018; }
+      .scene-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 76% 22%, rgba(104,184,199,.16), transparent 36%), radial-gradient(circle at 15% 83%, rgba(242,176,74,.12), transparent 33%); }
+      .s2 .scene-bg::after, .s4 .scene-bg::after, .s9 .scene-bg::after, .s12 .scene-bg::after { background: radial-gradient(circle at 24% 22%, rgba(242,176,74,.16), transparent 34%), radial-gradient(circle at 84% 82%, rgba(184,110,178,.12), transparent 30%); }
+      .s5 .scene-bg::after, .s6 .scene-bg::after, .s8 .scene-bg::after, .s10 .scene-bg::after { background: radial-gradient(circle at 78% 28%, rgba(104,184,199,.18), transparent 34%), radial-gradient(circle at 12% 76%, rgba(142,208,129,.1), transparent 30%); }
+      .s13 .scene-bg::after, .s14 .scene-bg::after, .s15 .scene-bg::after, .s16 .scene-bg::after { background: radial-gradient(circle at 46% 30%, rgba(184,110,178,.18), transparent 32%), radial-gradient(circle at 83% 84%, rgba(242,176,74,.13), transparent 28%); }
+      .content { position: absolute; inset: 0; padding: 80px 118px 150px; }
+      .chapter { position: absolute; top: 76px; left: 118px; font: 700 20px/1 Consolas, "Courier New", monospace; letter-spacing: 3px; color: #68b8c7; text-transform: uppercase; }
+      .chapter span { color: #f2b04a; }
+      .title { position: absolute; top: 155px; left: 118px; width: 890px; margin: 0; font: 900 92px/.96 Arial Black, Arial, sans-serif; letter-spacing: -4px; color: #f5f2e8; }
+      .title em { color: #f2b04a; font-style: normal; }
+      .subtitle { position: absolute; top: 390px; left: 122px; width: 650px; font-size: 31px; line-height: 1.25; color: #a8b1b8; }
+      .body-copy { position: absolute; top: 530px; left: 122px; width: 640px; font-size: 24px; line-height: 1.38; color: #d7d4cb; }
+      .micro { font: 700 17px/1.25 Consolas, "Courier New", monospace; letter-spacing: 1.5px; color: #a8b1b8; text-transform: uppercase; }
+      .tag { display: inline-block; padding: 11px 16px 9px; border: 2px solid rgba(242,176,74,.7); color: #f2b04a; font: 700 19px/1 Consolas, "Courier New", monospace; letter-spacing: 1px; text-transform: uppercase; }
+      .footer { position: absolute; left: 122px; right: 118px; bottom: 70px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid rgba(245,242,232,.18); padding-top: 18px; color: #a8b1b8; font: 700 16px/1 Consolas, "Courier New", monospace; letter-spacing: 2px; }
+      .footer strong { color: #a8b1b8; }
+      .ghost { display: none; }
+      .panel { position: absolute; border: 2px solid rgba(245,242,232,.22); background: rgba(11,24,33,.72); box-shadow: 18px 18px 0 rgba(0,0,0,.16); }
+      .panel-head { padding: 18px 22px; border-bottom: 2px solid rgba(245,242,232,.15); color: #68b8c7; font: 700 18px/1 Consolas, "Courier New", monospace; letter-spacing: 2px; text-transform: uppercase; }
+      .panel-body { padding: 24px; }
+      .accent-line { position: absolute; left: 122px; top: 480px; width: 130px; height: 5px; background: #f2b04a; transform-origin: left center; }
+      .dot { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #f2b04a; box-shadow: 0 0 0 8px rgba(242,176,74,.12); }
+      .dot.teal { background: #68b8c7; box-shadow: 0 0 0 8px rgba(104,184,199,.12); }
+      .dot.plum { background: #b86eb2; box-shadow: 0 0 0 8px rgba(184,110,178,.12); }
+      .dot.green { background: #8ed081; box-shadow: 0 0 0 8px rgba(142,208,129,.12); }
+      .line { position: absolute; height: 2px; background: rgba(104,184,199,.55); transform-origin: left center; }
+      svg { overflow: visible; }
+      .math-stack { position: absolute; top: 175px; right: 160px; width: 740px; height: 640px; }
+      .math-stack .card { position: absolute; width: 280px; height: 150px; padding: 24px; border: 2px solid rgba(245,242,232,.22); background: rgba(13,29,39,.86); }
+      .math-stack .card strong { display: block; margin-bottom: 12px; color: #f2b04a; font: 700 20px/1 Consolas, "Courier New", monospace; text-transform: uppercase; }
+      .math-stack .card span { display: block; color: #d7d4cb; font-size: 23px; }
+      .math-stack .card:nth-child(1) { top: 0; left: 220px; }
+      .math-stack .card:nth-child(2) { top: 190px; left: 0; }
+      .math-stack .card:nth-child(3) { top: 190px; left: 440px; }
+      .math-stack .card:nth-child(4) { top: 380px; left: 220px; }
+      .math-orbit { position: absolute; top: 30px; left: 45px; width: 650px; height: 470px; border: 2px solid rgba(104,184,199,.28); border-radius: 50%; transform: rotate(-12deg); }
+      .code-panel { position: absolute; top: 150px; right: 120px; width: 800px; height: 680px; border: 2px solid rgba(104,184,199,.48); background: #07131c; box-shadow: 24px 24px 0 rgba(0,0,0,.2); }
+      .code-top { display: flex; align-items: center; gap: 11px; height: 56px; padding: 0 22px; border-bottom: 2px solid rgba(104,184,199,.22); color: #a8b1b8; font: 700 17px/1 Consolas, "Courier New", monospace; letter-spacing: 1px; }
+      .code-top i { width: 12px; height: 12px; border-radius: 50%; background: #f2b04a; }
+      .code-top i:nth-child(2) { background: #68b8c7; }
+      .code-top i:nth-child(3) { background: #b86eb2; }
+      .code { padding: 36px 40px; color: #f5f2e8; font: 25px/1.7 Consolas, "Courier New", monospace; white-space: pre; }
+      .kw { color: #b86eb2; }
+      .fn { color: #f2b04a; }
+      .str { color: #8ed081; }
+      .num { color: #68b8c7; }
+      .comment { color: #66747d; }
+      .syntax-rail { position: absolute; left: 122px; top: 770px; display: flex; gap: 16px; align-items: center; }
+      .syntax-token { padding: 10px 14px; border: 2px solid rgba(245,242,232,.18); color: #d7d4cb; font: 700 18px/1 Consolas, "Courier New", monospace; }
+      .syntax-token.hot { border-color: rgba(242,176,74,.7); color: #f2b04a; }
+      .pipeline { position: absolute; top: 260px; right: 126px; display: flex; align-items: center; gap: 28px; }
+      .pipeline-node { width: 180px; min-height: 150px; padding: 24px 18px; border: 2px solid rgba(245,242,232,.22); background: rgba(8,16,24,.86); text-align: center; }
+      .pipeline-node strong { display: block; margin-bottom: 16px; color: #f2b04a; font: 700 20px/1.1 Consolas, "Courier New", monospace; text-transform: uppercase; }
+      .pipeline-node span { color: #d7d4cb; font-size: 22px; }
+      .pipeline-arrow { width: 54px; height: 3px; background: #68b8c7; position: relative; }
+      .pipeline-arrow::after { content: ""; position: absolute; right: -2px; top: -7px; border-left: 14px solid #68b8c7; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+      .algo-panel { position: absolute; top: 180px; right: 120px; width: 820px; height: 620px; }
+      .algo-panel .bar { position: absolute; left: 58px; height: 46px; border-left: 8px solid #f2b04a; background: rgba(242,176,74,.16); padding: 11px 18px; color: #f5f2e8; font: 700 19px/1 Consolas, "Courier New", monospace; }
+      .algo-panel .bar:nth-child(1) { top: 55px; width: 680px; }
+      .algo-panel .bar:nth-child(2) { top: 125px; width: 510px; border-color: #68b8c7; background: rgba(104,184,199,.14); }
+      .algo-panel .bar:nth-child(3) { top: 195px; width: 345px; border-color: #b86eb2; background: rgba(184,110,178,.14); }
+      .algo-panel .bar:nth-child(4) { top: 265px; width: 205px; border-color: #8ed081; background: rgba(142,208,129,.14); }
+      .complexity { position: absolute; right: 20px; bottom: 38px; display: flex; gap: 26px; align-items: end; height: 180px; border-bottom: 2px solid rgba(245,242,232,.25); border-left: 2px solid rgba(245,242,232,.25); padding: 0 30px 0 22px; }
+      .complexity .col { width: 90px; background: #68b8c7; }
+      .complexity .col:nth-child(1) { height: 38px; background: #8ed081; }
+      .complexity .col:nth-child(2) { height: 78px; background: #68b8c7; }
+      .complexity .col:nth-child(3) { height: 126px; background: #f2b04a; }
+      .complexity .col:nth-child(4) { height: 170px; background: #b86eb2; }
+      .complexity-label { position: absolute; right: 28px; bottom: -36px; color: #66747d; font: 700 16px/1 Consolas, "Courier New", monospace; letter-spacing: 1px; }
+      .system-map { position: absolute; top: 165px; right: 110px; width: 850px; height: 660px; }
+      .system-box { position: absolute; width: 220px; min-height: 110px; padding: 20px; border: 2px solid rgba(245,242,232,.25); background: rgba(7,19,28,.9); }
+      .system-box strong { display: block; color: #68b8c7; font: 700 18px/1.1 Consolas, "Courier New", monospace; letter-spacing: 1px; text-transform: uppercase; }
+      .system-box span { display: block; margin-top: 10px; color: #d7d4cb; font-size: 21px; }
+      .system-box:nth-of-type(1) { top: 0; left: 315px; }
+      .system-box:nth-of-type(2) { top: 160px; left: 40px; }
+      .system-box:nth-of-type(3) { top: 160px; left: 590px; }
+      .system-box:nth-of-type(4) { top: 330px; left: 40px; }
+      .system-box:nth-of-type(5) { top: 330px; left: 590px; }
+      .system-box:nth-of-type(6) { top: 500px; left: 315px; }
+      .system-link { position: absolute; height: 3px; background: #f2b04a; transform-origin: left center; }
+      .system-link.a { width: 270px; left: 270px; top: 150px; transform: rotate(26deg); }
+      .system-link.b { width: 270px; left: 530px; top: 150px; transform: rotate(154deg); }
+      .system-link.c { width: 270px; left: 270px; top: 490px; transform: rotate(-26deg); }
+      .system-link.d { width: 270px; left: 530px; top: 490px; transform: rotate(206deg); }
+      .network { position: absolute; top: 160px; right: 120px; width: 850px; height: 650px; }
+      .network-node { position: absolute; width: 170px; height: 100px; border: 2px solid rgba(104,184,199,.55); background: rgba(7,19,28,.92); padding: 18px; text-align: center; }
+      .network-node strong { display: block; color: #f2b04a; font: 700 17px/1 Consolas, "Courier New", monospace; }
+      .network-node span { display: block; margin-top: 12px; color: #d7d4cb; font-size: 20px; }
+      .network-node:nth-child(1) { top: 20px; left: 330px; }
+      .network-node:nth-child(2) { top: 210px; left: 0; }
+      .network-node:nth-child(3) { top: 210px; left: 660px; }
+      .network-node:nth-child(4) { top: 430px; left: 150px; }
+      .network-node:nth-child(5) { top: 430px; left: 510px; }
+      .netline { position: absolute; height: 3px; width: 350px; background: #68b8c7; transform-origin: left center; }
+      .netline:nth-of-type(1) { left: 420px; top: 105px; transform: rotate(148deg); }
+      .netline:nth-of-type(2) { left: 420px; top: 105px; transform: rotate(32deg); }
+      .netline:nth-of-type(3) { left: 160px; top: 260px; transform: rotate(58deg); }
+      .netline:nth-of-type(4) { left: 690px; top: 260px; transform: rotate(122deg); }
+      .shield { position: absolute; top: 170px; right: 220px; width: 390px; height: 470px; border: 5px solid #f2b04a; border-radius: 50% 50% 42% 42% / 35% 35% 60% 60%; transform: rotate(45deg); }
+      .shield::before { content: ""; position: absolute; inset: 45px; border: 3px solid #68b8c7; border-radius: inherit; }
+      .shield::after { content: "✓"; position: absolute; top: 148px; left: 137px; color: #8ed081; font: 900 110px/1 Arial, sans-serif; transform: rotate(-45deg); }
+      .security-list { position: absolute; top: 225px; left: 122px; width: 530px; }
+      .security-item { display: flex; gap: 16px; align-items: center; margin-bottom: 28px; color: #d7d4cb; font-size: 28px; }
+      .security-item b { color: #f2b04a; font: 700 19px/1 Consolas, "Courier New", monospace; letter-spacing: 1px; }
+      .model { position: absolute; top: 170px; right: 120px; width: 850px; height: 640px; }
+      .model-axis-x { position: absolute; left: 85px; right: 40px; bottom: 105px; height: 3px; background: rgba(245,242,232,.32); }
+      .model-axis-y { position: absolute; left: 85px; top: 45px; bottom: 105px; width: 3px; background: rgba(245,242,232,.32); }
+      .model-axis-x::after { content: "data"; position: absolute; right: -4px; bottom: -34px; color: #a8b1b8; font: 700 17px/1 Consolas, "Courier New", monospace; }
+      .model-axis-y::after { content: "loss"; position: absolute; left: -32px; top: -22px; color: #a8b1b8; font: 700 17px/1 Consolas, "Courier New", monospace; }
+      .model-dot { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #f2b04a; box-shadow: 0 0 0 7px rgba(242,176,74,.14); }
+      .model-dot:nth-child(3) { left: 180px; top: 275px; }
+      .model-dot:nth-child(4) { left: 260px; top: 225px; }
+      .model-dot:nth-child(5) { left: 335px; top: 252px; }
+      .model-dot:nth-child(6) { left: 420px; top: 175px; }
+      .model-dot:nth-child(7) { left: 508px; top: 198px; }
+      .model-dot:nth-child(8) { left: 600px; top: 120px; }
+      .model-line { position: absolute; left: 130px; top: 370px; width: 610px; height: 4px; background: #68b8c7; transform: rotate(-18deg); transform-origin: left center; }
+      .model-arrow { position: absolute; right: 90px; top: 165px; padding: 18px 24px; border: 2px solid rgba(184,110,178,.65); color: #b86eb2; font: 700 19px/1.2 Consolas, "Courier New", monospace; text-transform: uppercase; }
+      .ui-panel { position: absolute; top: 170px; right: 120px; width: 850px; height: 620px; border: 2px solid rgba(245,242,232,.25); background: rgba(7,19,28,.88); }
+      .ui-sidebar { position: absolute; inset: 0 auto 0 0; width: 210px; border-right: 2px solid rgba(245,242,232,.18); padding: 28px 20px; }
+      .ui-sidebar div { padding: 16px 10px; margin-bottom: 12px; color: #a8b1b8; font: 700 18px/1 Consolas, "Courier New", monospace; }
+      .ui-sidebar div:first-child { color: #f2b04a; border-left: 4px solid #f2b04a; }
+      .ui-main { position: absolute; left: 270px; top: 58px; }
+      .ui-main h3 { margin: 0 0 26px; color: #f5f2e8; font: 900 48px/1 Arial Black, Arial, sans-serif; }
+      .ui-main p { width: 450px; margin: 0 0 28px; color: #a8b1b8; font-size: 24px; line-height: 1.3; }
+      .ui-button { display: inline-block; padding: 18px 26px; background: #f2b04a; color: #081018; font: 900 20px/1 Arial, sans-serif; }
+      .ui-feedback { position: absolute; left: 270px; bottom: 66px; width: 480px; height: 10px; background: rgba(104,184,199,.2); }
+      .ui-feedback::after { content: "feedback"; position: absolute; left: 0; top: 24px; color: #68b8c7; font: 700 17px/1 Consolas, "Courier New", monospace; }
+      .theory { position: absolute; top: 170px; right: 110px; width: 850px; height: 620px; }
+      .theory-card { position: absolute; width: 250px; height: 170px; padding: 22px; border: 2px solid rgba(245,242,232,.24); background: rgba(7,19,28,.86); }
+      .theory-card strong { display: block; color: #b86eb2; font: 700 19px/1.1 Consolas, "Courier New", monospace; text-transform: uppercase; }
+      .theory-card span { display: block; margin-top: 22px; color: #d7d4cb; font-size: 26px; }
+      .theory-card:nth-child(1) { top: 20px; left: 300px; }
+      .theory-card:nth-child(2) { top: 225px; left: 0; }
+      .theory-card:nth-child(3) { top: 225px; left: 600px; }
+      .theory-card:nth-child(4) { top: 430px; left: 300px; }
+      .theory-ring { position: absolute; left: 250px; top: 170px; width: 350px; height: 270px; border: 3px solid #f2b04a; border-radius: 50%; transform: rotate(21deg); }
+      .theory-ring::after { content: "?"; position: absolute; top: 72px; left: 145px; color: #f2b04a; font: 900 100px/1 Arial Black, Arial, sans-serif; transform: rotate(-21deg); }
+      .bridge { position: absolute; top: 170px; right: 110px; width: 850px; height: 630px; }
+      .bridge-node { position: absolute; width: 165px; padding: 19px 12px; border: 2px solid rgba(245,242,232,.25); background: rgba(7,19,28,.9); text-align: center; color: #f5f2e8; font: 700 18px/1.2 Consolas, "Courier New", monospace; }
+      .bridge-node:nth-child(1) { top: 0; left: 330px; border-color: #f2b04a; }
+      .bridge-node:nth-child(2) { top: 150px; left: 70px; border-color: #68b8c7; }
+      .bridge-node:nth-child(3) { top: 150px; left: 590px; border-color: #68b8c7; }
+      .bridge-node:nth-child(4) { top: 300px; left: 330px; border-color: #b86eb2; }
+      .bridge-node:nth-child(5) { top: 450px; left: 70px; border-color: #8ed081; }
+      .bridge-node:nth-child(6) { top: 450px; left: 590px; border-color: #8ed081; }
+      .bridge-line { position: absolute; width: 240px; height: 3px; background: rgba(245,242,232,.5); transform-origin: left center; }
+      .bridge-line:nth-of-type(1) { left: 405px; top: 70px; transform: rotate(148deg); }
+      .bridge-line:nth-of-type(2) { left: 405px; top: 70px; transform: rotate(32deg); }
+      .bridge-line:nth-of-type(3) { left: 405px; top: 200px; transform: rotate(90deg); }
+      .bridge-line:nth-of-type(4) { left: 405px; top: 350px; transform: rotate(148deg); }
+      .bridge-line:nth-of-type(5) { left: 405px; top: 350px; transform: rotate(32deg); }
+      .roadmap { position: absolute; top: 190px; right: 120px; width: 820px; height: 570px; }
+      .road { position: absolute; left: 85px; top: 75px; width: 680px; height: 280px; border-left: 5px solid #f2b04a; border-bottom: 5px solid #f2b04a; transform: skewY(-13deg); }
+      .milestone { position: absolute; width: 255px; padding: 18px; border: 2px solid rgba(245,242,232,.25); background: rgba(7,19,28,.9); }
+      .milestone strong { display: block; color: #f2b04a; font: 700 18px/1.1 Consolas, "Courier New", monospace; text-transform: uppercase; }
+      .milestone span { display: block; margin-top: 12px; color: #d7d4cb; font-size: 23px; }
+      .milestone:nth-child(1) { top: 0; left: 0; }
+      .milestone:nth-child(2) { top: 130px; left: 290px; }
+      .milestone:nth-child(3) { top: 270px; left: 565px; }
+      .milestone:nth-child(4) { top: 410px; left: 290px; border-color: #68b8c7; }
+      .closing { position: absolute; inset: 0; text-align: center; padding-top: 195px; }
+      .closing .title { position: static; width: auto; margin: 0 auto; font-size: 112px; }
+      .closing .subtitle { position: static; width: 900px; margin: 36px auto 0; font-size: 32px; }
+      .source-strip { margin: 70px auto 0; width: 1100px; padding: 18px 26px; border-top: 2px solid rgba(245,242,232,.25); border-bottom: 2px solid rgba(245,242,232,.25); color: #a8b1b8; font: 700 18px/1.4 Consolas, "Courier New", monospace; letter-spacing: 1px; }
+      .closing .question { margin-top: 60px; color: #f2b04a; font: 700 21px/1.3 Consolas, "Courier New", monospace; letter-spacing: 2px; text-transform: uppercase; }
+      .s3 .subtitle, .s8 .subtitle, .s10 .subtitle, .s11 .subtitle, .s12 .subtitle { top: 470px; }
+      .s8 .title, .s10 .title, .s11 .title, .s12 .title { width: 820px; font-size: 84px; }
+      .s10 .security-list { top: 520px; }
+      .s12 .ui-panel { right: 60px; }
+      .s15 .accent-line { top: 505px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="804.072" data-width="1920" data-height="1080">
+      <audio id="narration" src="assets/voice/full-voiceover.wav" data-start="0" data-duration="804.072" data-track-index="0" data-volume="1"></audio>
+
+      <section id="scene-01-map" class="scene clip s1" data-layout-allow-overlap="true" data-start="0" data-duration="39.672" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">∑</div>
+        <div class="content"><div class="chapter"><span>01</span> / 16 · THE MAP</div><h1 class="title">Two fields.<br><em>One</em> mental model.</h1><div class="subtitle">Mathematics describes structure. Computer science makes structure executable.</div><div class="accent-line"></div><div class="panel" style="top:190px;right:170px;width:650px;height:500px"><div class="panel-head">the loop that connects everything</div><div class="panel-body" style="position:relative;height:440px"><div class="dot" style="left:260px;top:66px"></div><div class="dot teal" style="left:96px;top:220px"></div><div class="dot plum" style="left:424px;top:220px"></div><div class="dot green" style="left:260px;top:360px"></div><div class="line" style="width:175px;left:111px;top:235px;transform:rotate(-33deg)"></div><div class="line" style="width:175px;left:441px;top:235px;transform:rotate(-147deg)"></div><div class="line" style="width:150px;left:275px;top:98px;transform:rotate(90deg)"></div><div class="line" style="width:150px;left:275px;top:370px;transform:rotate(-90deg)"></div><div class="micro" style="position:absolute;left:205px;top:108px;color:#f2b04a">model</div><div class="micro" style="position:absolute;left:38px;top:275px;color:#68b8c7">make precise</div><div class="micro" style="position:absolute;left:425px;top:275px;color:#b86eb2">execute</div><div class="micro" style="position:absolute;left:205px;top:415px;color:#8ed081">measure</div></div></div><div class="footer"><strong>MATH × COMPUTATION</strong><span>structure → process → judgment</span></div></div>
+      </section>
+
+      <section id="scene-02-foundations" class="scene clip s2" data-layout-allow-overlap="true" data-start="39.672" data-duration="38.712" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">ℤ</div>
+        <div class="content"><div class="chapter"><span>02</span> / 16 · FOUNDATIONS</div><h1 class="title">Math is the study of <em>relationships.</em></h1><div class="subtitle">Objects are useful. The rules connecting them are the real subject.</div><div class="math-stack"><div class="math-orbit"></div><div class="card"><strong>numbers</strong><span>count<br>compare</span></div><div class="card"><strong>functions</strong><span>input → output</span></div><div class="card"><strong>structures</strong><span>groups · fields</span></div><div class="card"><strong>abstraction</strong><span>keep what matters</span></div></div><div class="footer"><strong>MATHEMATICS</strong><span>objects · rules · definitions</span></div></div>
+      </section>
+
+      <section id="scene-03-continuous-tools" class="scene clip s3" data-layout-allow-overlap="true" data-start="78.384" data-duration="41.328" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">∂</div>
+        <div class="content"><div class="chapter"><span>03</span> / 16 · CONTINUOUS TOOLS</div><h1 class="title">Change.<br>Space.<br><em>Uncertainty.</em></h1><div class="subtitle">Three lenses turn the world into a model you can calculate with.</div><div class="panel" style="top:150px;right:120px;width:820px;height:650px"><div class="panel-head">the continuous toolkit</div><div class="panel-body" style="position:relative;height:590px"><div style="position:absolute;left:44px;top:58px;color:#f2b04a;font:900 62px/1 Arial Black,Arial">∂f / ∂x</div><div style="position:absolute;left:62px;top:154px;color:#a8b1b8;font:700 18px/1 Consolas">local change</div><div style="position:absolute;left:312px;top:58px;color:#68b8c7;font:900 62px/1 Arial Black,Arial">∫ f dx</div><div style="position:absolute;left:330px;top:154px;color:#a8b1b8;font:700 18px/1 Consolas">accumulation</div><div style="position:absolute;left:574px;top:58px;color:#b86eb2;font:900 62px/1 Arial Black,Arial">P(A)</div><div style="position:absolute;left:580px;top:154px;color:#a8b1b8;font:700 18px/1 Consolas">uncertainty</div><svg width="740" height="300" viewBox="0 0 740 300" style="position:absolute;left:36px;top:245px"><path d="M20 250 C120 220 150 90 260 125 S400 255 520 120 S620 55 720 42" fill="none" stroke="#f2b04a" stroke-width="6"/><path d="M20 266 L720 266" stroke="#66747d" stroke-width="2"/><path d="M24 266 L24 20" stroke="#66747d" stroke-width="2"/><circle cx="260" cy="125" r="9" fill="#68b8c7"/><circle cx="520" cy="120" r="9" fill="#b86eb2"/></svg></div></div><div class="footer"><strong>ANALYSIS + LINEAR ALGEBRA + PROBABILITY</strong><span>model → calculate → infer</span></div></div>
+      </section>
+
+      <section id="scene-04-discrete-math" class="scene clip s4" data-layout-allow-overlap="true" data-start="119.712" data-duration="45.432" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">∧</div>
+        <div class="content"><div class="chapter"><span>04</span> / 16 · DISCRETE MATH</div><h1 class="title">When proof<br>meets <em>graphs.</em></h1><div class="subtitle">Logic, counting, and structure make problems algorithmically manageable.</div><div class="panel" style="top:160px;right:110px;width:850px;height:620px"><div class="panel-head">one graph · many worlds</div><div class="panel-body" style="position:relative;height:560px"><svg width="790" height="530" viewBox="0 0 790 530" style="position:absolute;inset:15px"><path d="M120 120 L320 70 L560 150 L680 330 L460 435 L190 370 Z M120 120 L460 435 M320 70 L190 370 M560 150 L460 435" fill="none" stroke="#68b8c7" stroke-width="4"/><circle cx="120" cy="120" r="20" fill="#f2b04a"/><circle cx="320" cy="70" r="20" fill="#f2b04a"/><circle cx="560" cy="150" r="20" fill="#b86eb2"/><circle cx="680" cy="330" r="20" fill="#8ed081"/><circle cx="460" cy="435" r="20" fill="#68b8c7"/><circle cx="190" cy="370" r="20" fill="#f2b04a"/></svg><div class="micro" style="position:absolute;left:48px;top:46px;color:#f2b04a">induction</div><div class="micro" style="position:absolute;left:580px;top:212px;color:#b86eb2">invariant</div><div class="micro" style="position:absolute;left:275px;top:473px;color:#68b8c7">modular arithmetic</div></div></div><div class="footer"><strong>LOGIC · COMBINATORICS · NUMBER THEORY</strong><span>assume → prove → preserve</span></div></div>
+      </section>
+
+      <section id="scene-05-programming" class="scene clip s5" data-layout-allow-overlap="true" data-start="165.144" data-duration="59.376" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">{ }</div>
+        <div class="content"><div class="chapter"><span>05</span> / 16 · PROGRAMMING</div><h1 class="title">Code is a<br>model you can <em>run.</em></h1><div class="subtitle">Syntax is grammar. Semantics is meaning. The machine follows both.</div><div class="code-panel"><div class="code-top"><i></i><i></i><i></i><span>area.py · readable by humans</span></div><div class="code"><span class="kw">def</span> <span class="fn">area</span>(radius):
+    <span class="comment"># name → function, : → block</span>
+    pi = <span class="num">3.14</span>
+    <span class="kw">return</span> pi * radius ** <span class="num">2</span>
+
+<span class="kw">if</span> area(<span class="num">5</span>) &gt; <span class="num">50</span>:
+    print(<span class="str">"large circle"</span>)</div></div><div class="syntax-rail"><span class="syntax-token hot">tokens</span><span>→</span><span class="syntax-token">expressions</span><span>→</span><span class="syntax-token hot">state</span><span>→</span><span class="syntax-token">output</span></div><div class="footer"><strong>PROGRAMMING LANGUAGES</strong><span>input · state · transformation · output</span></div></div>
+      </section>
+
+      <section id="scene-06-algorithms" class="scene clip s6" data-layout-allow-overlap="true" data-start="224.520" data-duration="52.248" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">O(n)</div>
+        <div class="content"><div class="chapter"><span>06</span> / 16 · ALGORITHMS</div><h1 class="title">A program is<br>an idea in <em>motion.</em></h1><div class="subtitle">Choose a representation, then choose how the work scales.</div><div class="pipeline"><div class="pipeline-node"><strong>lexer</strong><span>characters<br>→ tokens</span></div><div class="pipeline-arrow"></div><div class="pipeline-node"><strong>parser</strong><span>tokens<br>→ structure</span></div><div class="pipeline-arrow"></div><div class="pipeline-node"><strong>runtime</strong><span>structure<br>→ execution</span></div></div><div class="algo-panel"><div class="bar">scan every item · O(n)</div><div class="bar">sorted search · O(log n)</div><div class="bar">hash lookup · average O(1)</div><div class="bar">choose by the problem</div><div class="complexity"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div><div class="complexity-label">growth as input grows →</div></div></div><div class="footer"><strong>ALGORITHMIC FOUNDATIONS</strong><span>data structure × cost model</span></div></div>
+      </section>
+
+      <section id="scene-07-software-engineering" class="scene clip s7" data-layout-allow-overlap="true" data-start="276.768" data-duration="50.832" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">✓</div>
+        <div class="content"><div class="chapter"><span>07</span> / 16 · SOFTWARE ENGINEERING</div><h1 class="title">Make it work.<br>Then make it <em>last.</em></h1><div class="subtitle">Reliable software is a social system as much as a technical one.</div><div class="panel" style="top:170px;right:150px;width:740px;height:590px"><div class="panel-head">the reliability loop</div><div class="panel-body" style="position:relative;height:530px"><div class="dot" style="left:315px;top:60px"></div><div class="dot teal" style="left:110px;top:220px"></div><div class="dot plum" style="left:520px;top:220px"></div><div class="dot green" style="left:315px;top:385px"></div><div class="line" style="width:225px;left:128px;top:230px;transform:rotate(-30deg)"></div><div class="line" style="width:225px;left:530px;top:230px;transform:rotate(-150deg)"></div><div class="line" style="width:180px;left:330px;top:92px;transform:rotate(90deg)"></div><div class="line" style="width:180px;left:330px;top:400px;transform:rotate(-90deg)"></div><div class="micro" style="position:absolute;left:250px;top:101px;color:#f2b04a">reproduce</div><div class="micro" style="position:absolute;left:35px;top:281px;color:#68b8c7">hypothesize</div><div class="micro" style="position:absolute;left:545px;top:281px;color:#b86eb2">change one thing</div><div class="micro" style="position:absolute;left:245px;top:447px;color:#8ed081">test + observe</div></div></div><div class="footer"><strong>SOFTWARE DEVELOPMENT + ENGINEERING</strong><span>correct once → maintain under change</span></div></div>
+      </section>
+
+      <section id="scene-08-systems" class="scene clip s8" data-layout-allow-overlap="true" data-start="327.600" data-duration="46.632" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">0101</div>
+        <div class="content"><div class="chapter"><span>08</span> / 16 · SYSTEMS</div><h1 class="title">From one bit<br>to a whole <em>machine.</em></h1><div class="subtitle">Every high-level abstraction is borrowing power from a lower layer.</div><div class="system-map"><div class="system-box"><strong>software</strong><span>programs + APIs</span></div><div class="system-box"><strong>operating system</strong><span>processes + files</span></div><div class="system-box"><strong>memory</strong><span>cache + RAM</span></div><div class="system-box"><strong>processor</strong><span>fetch + decode</span></div><div class="system-box"><strong>storage</strong><span>persist + recover</span></div><div class="system-box"><strong>bits</strong><span>physical states</span></div><div class="system-link a"></div><div class="system-link b"></div><div class="system-link c"></div><div class="system-link d"></div></div><div class="footer"><strong>ARCHITECTURE + OPERATING SYSTEMS</strong><span>abstraction · resource · concurrency</span></div></div>
+      </section>
+
+      <section id="scene-09-data-networks" class="scene clip s9" data-layout-allow-overlap="true" data-start="374.232" data-duration="54.816" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">↔</div>
+        <div class="content"><div class="chapter"><span>09</span> / 16 · DATA + NETWORKS</div><h1 class="title">One machine<br>becomes a <em>world.</em></h1><div class="subtitle">Data gets shape. Protocols get machines to agree just enough.</div><div class="network"><div class="network-node"><strong>DNS</strong><span>name → address</span></div><div class="network-node"><strong>client</strong><span>request</span></div><div class="network-node"><strong>server</strong><span>response</span></div><div class="network-node"><strong>database</strong><span>durable state</span></div><div class="network-node"><strong>replica</strong><span>failure-aware</span></div><div class="netline"></div><div class="netline"></div><div class="netline"></div><div class="netline"></div></div><div class="panel" style="top:730px;left:122px;width:650px;height:90px"><div class="panel-body" style="padding:22px 26px;color:#f2b04a;font:700 18px/1 Consolas">latency · throughput · consistency · availability</div></div><div class="footer"><strong>DATA MANAGEMENT + NETWORKING + DISTRIBUTED SYSTEMS</strong><span>design for delay and failure</span></div></div>
+      </section>
+
+      <section id="scene-10-security-ethics" class="scene clip s10" data-layout-allow-overlap="true" data-start="429.048" data-duration="52.680" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">⊢</div>
+        <div class="content"><div class="chapter"><span>10</span> / 16 · SECURITY + ETHICS</div><h1 class="title">Correctness<br>includes <em>consequences.</em></h1><div class="subtitle">Threat models, safe defaults, and human impact all belong in the design.</div><div class="security-list"><div class="security-item"><b>01</b><span>authenticate identity</span></div><div class="security-item"><b>02</b><span>authorize the action</span></div><div class="security-item"><b>03</b><span>protect the data</span></div><div class="security-item"><b>04</b><span>measure who bears the risk</span></div></div><div class="shield"></div><div class="footer"><strong>SECURITY + SOCIETY</strong><span>least privilege · privacy · agency</span></div></div>
+      </section>
+
+      <section id="scene-11-ai-ml" class="scene clip s11" data-layout-allow-overlap="true" data-start="481.728" data-duration="55.056" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">∇</div>
+        <div class="content"><div class="chapter"><span>11</span> / 16 · AI + MACHINE LEARNING</div><h1 class="title">Learn the<br>parameters. <em>Check the fit.</em></h1><div class="subtitle">Models connect data to predictions through loss, optimization, and evaluation.</div><div class="model"><div class="model-axis-x"></div><div class="model-axis-y"></div><div class="model-dot"></div><div class="model-dot"></div><div class="model-dot"></div><div class="model-dot"></div><div class="model-dot"></div><div class="model-dot"></div><div class="model-line"></div><div class="model-arrow">gradient<br>descent ↓ loss</div></div><div class="panel" style="top:700px;left:122px;width:700px;height:105px"><div class="panel-body" style="padding:22px 28px;font:700 18px/1.3 Consolas;color:#a8b1b8">data → model → loss → update → <span style="color:#f2b04a">test on unseen data</span></div></div><div class="footer"><strong>AI + STATISTICS</strong><span>fit is not understanding</span></div></div>
+      </section>
+
+      <section id="scene-12-people-pixels" class="scene clip s12" data-layout-allow-overlap="true" data-start="536.784" data-duration="50.184" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">◌</div>
+        <div class="content"><div class="chapter"><span>12</span> / 16 · PEOPLE + PIXELS</div><h1 class="title">Make the system<br>legible to a <em>human.</em></h1><div class="subtitle">Graphics render geometry. Interfaces render meaning.</div><div class="ui-panel"><div class="ui-sidebar"><div>overview</div><div>data</div><div>settings</div><div>help</div></div><div class="ui-main"><h3>Project health</h3><p>People should know what changed, what to do next, and how to recover.</p><div class="ui-button">Run the check</div></div><div class="ui-feedback"></div></div><div class="footer"><strong>GRAPHICS + HCI + PLATFORMS</strong><span>perceive · act · recover</span></div></div>
+      </section>
+
+      <section id="scene-13-theory" class="scene clip s13" data-layout-allow-overlap="true" data-start="586.968" data-duration="51.576" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">∅</div>
+        <div class="content"><div class="chapter"><span>13</span> / 16 · THEORY</div><h1 class="title">The boundary<br>is part of the <em>tool.</em></h1><div class="subtitle">Some problems are hard. Some are impossible. Knowing which is which is power.</div><div class="theory"><div class="theory-card"><strong>automata</strong><span>memory limits</span></div><div class="theory-card"><strong>languages</strong><span>valid strings</span></div><div class="theory-card"><strong>complexity</strong><span>resource cost</span></div><div class="theory-card"><strong>computability</strong><span>what can exist?</span></div><div class="theory-ring"></div></div><div class="footer"><strong>FORMAL LANGUAGES + COMPUTABILITY + COMPLEXITY</strong><span>know when to change the question</span></div></div>
+      </section>
+
+      <section id="scene-14-bridge" class="scene clip s14" data-layout-allow-overlap="true" data-start="638.544" data-duration="60.336" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">∞</div>
+        <div class="content"><div class="chapter"><span>14</span> / 16 · THE BRIDGE</div><h1 class="title">The same loop<br>at every <em>scale.</em></h1><div class="subtitle">Define. Represent. Transform. Measure. Revise.</div><div class="bridge"><div class="bridge-node">algebra</div><div class="bridge-node">logic</div><div class="bridge-node">calculus + probability</div><div class="bridge-node">algorithms</div><div class="bridge-node">systems</div><div class="bridge-node">AI + society</div><div class="bridge-line"></div><div class="bridge-line"></div><div class="bridge-line"></div><div class="bridge-line"></div><div class="bridge-line"></div></div><div class="footer"><strong>MATHEMATICS × COMPUTER SCIENCE</strong><span>move between abstractions</span></div></div>
+      </section>
+
+      <section id="scene-15-practice" class="scene clip s15" data-layout-allow-overlap="true" data-start="698.880" data-duration="57.672" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">→</div>
+        <div class="content"><div class="chapter"><span>15</span> / 16 · PRACTICE</div><h1 class="title">Competence is<br>a <em>repeatable loop.</em></h1><div class="subtitle">Learn one layer. Build something. Measure honestly. Add a harder layer.</div><div class="roadmap"><div class="road"></div><div class="milestone"><strong>01 · language</strong><span>values · control · functions · tests</span></div><div class="milestone"><strong>02 · structures</strong><span>algorithms · data · complexity</span></div><div class="milestone"><strong>03 · system</strong><span>ship one project end to end</span></div><div class="milestone"><strong>04 · judgment</strong><span>failure · security · people</span></div></div><div class="accent-line"></div><div class="footer"><strong>FROM BEGINNER TO PRACTITIONER</strong><span>build → observe → explain → repeat</span></div></div>
+      </section>
+
+      <section id="scene-16-closing" class="scene clip s16" data-layout-allow-overlap="true" data-start="756.552" data-duration="47.520" data-track-index="1">
+        <div class="scene-bg"></div><div class="ghost">∴</div>
+        <div class="closing"><div class="chapter" style="left:118px;text-align:left"><span>16</span> / 16 · CLOSING MAP</div><h1 class="title">Define. Build.<br><em>Test. Explain.</em></h1><div class="subtitle">The fields are vast. The way through is small, repeatable, and human.</div><div class="source-strip">CURRICULUM SPINE: CS2023 · MATH DOMAINS: MAA / AMS · SYNTAX: PYTHON DOCS + MDN</div><div class="question">Keep the map visible. Start anywhere.</div><div class="footer" style="text-align:left"><strong>THE ATLAS OF MATHEMATICS AND COMPUTER SCIENCE</strong><span>804 seconds · voice: en-US-GuyNeural</span></div></div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+      const add = (selector, from, to, at, stagger = 0) => tl.fromTo(selector, from, { ...to, stagger }, at);
+      add(".s1 .chapter, .s1 .title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .85 }, .35, .12);
+      add(".s1 .subtitle, .s1 .accent-line", { opacity: 0, y: 22, scaleX: .2 }, { opacity: 1, y: 0, scaleX: 1, duration: .75 }, 1.15, .1);
+      add(".s1 .panel", { opacity: 0, x: 80, scale: .94 }, { opacity: 1, x: 0, scale: 1, duration: 1.1 }, 1.9);
+      add(".s1 .dot, .s1 .line, .s1 .micro", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .65 }, 3.2, .14);
+      add(".s1 .footer", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .6 }, 7.2);
+
+      add(".s2 .chapter, .s2 .title", { opacity: 0, x: -45 }, { opacity: 1, x: 0, duration: .8 }, 40.05, .12);
+      add(".s2 .subtitle", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7 }, 41.2);
+      add(".s2 .math-orbit", { opacity: 0, scale: .6, rotation: -30 }, { opacity: 1, scale: 1, rotation: -12, duration: 1.2 }, 42.3);
+      add(".s2 .card", { opacity: 0, y: 45, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .8 }, 44.1, .35);
+      add(".s2 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 51.2);
+
+      add(".s3 .chapter, .s3 .title", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: .8 }, 78.75, .12);
+      add(".s3 .subtitle", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7 }, 80.0);
+      add(".s3 .panel", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 1.0 }, 81.0);
+      add(".s3 .panel-body > div, .s3 svg circle", { opacity: 0, y: 28, scale: .7 }, { opacity: 1, y: 0, scale: 1, duration: .6 }, 82.8, .14);
+      add(".s3 svg path", { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1, duration: 1.1 }, 85.6, .2);
+      add(".s3 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 91.2);
+
+      add(".s4 .chapter, .s4 .title", { opacity: 0, x: -42 }, { opacity: 1, x: 0, duration: .8 }, 120.05, .12);
+      add(".s4 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 121.3);
+      add(".s4 .panel", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: 1.0 }, 122.4);
+      add(".s4 svg path", { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1, duration: 1.1 }, 124.2);
+      add(".s4 svg circle, .s4 .micro", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .6 }, 127.0, .14);
+      add(".s4 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 131.5);
+
+      add(".s5 .chapter, .s5 .title", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: .85 }, 165.5, .12);
+      add(".s5 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 166.8);
+      add(".s5 .code-panel", { opacity: 0, x: 90, scale: .96 }, { opacity: 1, x: 0, scale: 1, duration: 1.1 }, 168.0);
+      add(".s5 .code", { opacity: 0 }, { opacity: 1, duration: .8 }, 170.0);
+      add(".s5 .syntax-token", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .6 }, 180.0, .15);
+      add(".s5 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 185.0);
+
+      add(".s6 .chapter, .s6 .title", { opacity: 0, x: -42 }, { opacity: 1, x: 0, duration: .8 }, 225.0, .12);
+      add(".s6 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 226.2);
+      add(".s6 .pipeline-node", { opacity: 0, y: 42, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .8 }, 228.0, .25);
+      add(".s6 .pipeline-arrow", { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1, duration: .55 }, 229.4, .25);
+      add(".s6 .algo-panel .bar", { opacity: 0, x: -40, scaleX: .4 }, { opacity: 1, x: 0, scaleX: 1, duration: .7 }, 233.0, .28);
+      add(".s6 .complexity", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: .8 }, 244.0);
+      add(".s6 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 249.0);
+
+      add(".s7 .chapter, .s7 .title", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: .85 }, 277.1, .12);
+      add(".s7 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 278.5);
+      add(".s7 .panel", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 1.0 }, 280.0);
+      add(".s7 .dot, .s7 .line, .s7 .micro", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .65 }, 282.0, .14);
+      add(".s7 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 290.0);
+
+      add(".s8 .chapter, .s8 .title", { opacity: 0, x: -42 }, { opacity: 1, x: 0, duration: .8 }, 327.95, .12);
+      add(".s8 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 329.2);
+      add(".s8 .system-box", { opacity: 0, scale: .84, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: .75 }, 331.0, .2);
+      add(".s8 .system-link", { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1, duration: .6 }, 336.0, .18);
+      add(".s8 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 343.0);
+
+      add(".s9 .chapter, .s9 .title", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: .85 }, 374.6, .12);
+      add(".s9 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 375.9);
+      add(".s9 .network-node", { opacity: 0, scale: .82 }, { opacity: 1, scale: 1, duration: .8 }, 378.0, .25);
+      add(".s9 .netline", { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1, duration: .7 }, 382.5, .18);
+      add(".s9 .panel", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .7 }, 392.0);
+      add(".s9 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 398.0);
+
+      add(".s10 .chapter, .s10 .title", { opacity: 0, x: -42 }, { opacity: 1, x: 0, duration: .8 }, 429.4, .12);
+      add(".s10 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 430.7);
+      add(".s10 .security-item", { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: .7 }, 432.0, .2);
+      add(".s10 .shield", { opacity: 0, scale: .75, rotation: 20 }, { opacity: 1, scale: 1, rotation: 45, duration: 1.0 }, 438.0);
+      add(".s10 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 447.0);
+
+      add(".s11 .chapter, .s11 .title", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: .85 }, 482.1, .12);
+      add(".s11 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 483.4);
+      add(".s11 .model", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 1.0 }, 485.0);
+      add(".s11 .model-dot", { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .55 }, 487.0, .2);
+      add(".s11 .model-line", { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1, duration: 1.0 }, 490.0);
+      add(".s11 .model-arrow, .s11 .panel", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7 }, 496.0, .2);
+      add(".s11 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 506.0);
+
+      add(".s12 .chapter, .s12 .title", { opacity: 0, x: -42 }, { opacity: 1, x: 0, duration: .8 }, 537.15, .12);
+      add(".s12 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 538.45);
+      add(".s12 .ui-panel", { opacity: 0, scale: .9, x: 70 }, { opacity: 1, scale: 1, x: 0, duration: 1.0 }, 540.0);
+      add(".s12 .ui-sidebar div", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: .55 }, 542.0, .16);
+      add(".s12 .ui-main h3, .s12 .ui-main p, .s12 .ui-button, .s12 .ui-feedback", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .65 }, 545.0, .18);
+      add(".s12 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 554.0);
+
+      add(".s13 .chapter, .s13 .title", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: .85 }, 587.3, .12);
+      add(".s13 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 588.6);
+      add(".s13 .theory-card", { opacity: 0, scale: .84, y: 34 }, { opacity: 1, scale: 1, y: 0, duration: .75 }, 590.0, .22);
+      add(".s13 .theory-ring", { opacity: 0, scale: .5, rotation: -25 }, { opacity: 1, scale: 1, rotation: 21, duration: 1.0 }, 594.0);
+      add(".s13 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 604.0);
+
+      add(".s14 .chapter, .s14 .title", { opacity: 0, x: -42 }, { opacity: 1, x: 0, duration: .8 }, 638.9, .12);
+      add(".s14 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 640.2);
+      add(".s14 .bridge-node", { opacity: 0, scale: .84 }, { opacity: 1, scale: 1, duration: .72 }, 642.0, .22);
+      add(".s14 .bridge-line", { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1, duration: .6 }, 647.0, .15);
+      add(".s14 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 657.0);
+
+      add(".s15 .chapter, .s15 .title", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: .85 }, 699.25, .12);
+      add(".s15 .subtitle", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 700.6);
+      add(".s15 .road", { opacity: 0, scaleX: .25 }, { opacity: 1, scaleX: 1, duration: 1.0 }, 702.0);
+      add(".s15 .milestone", { opacity: 0, y: 34, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .75 }, 704.0, .3);
+      add(".s15 .accent-line", { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1, duration: .6 }, 715.0);
+      add(".s15 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 722.0);
+
+      add(".s16 .chapter, .s16 .title", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: .9 }, 756.9, .14);
+      add(".s16 .subtitle", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .75 }, 758.5);
+      add(".s16 .source-strip", { opacity: 0, scaleX: .5 }, { opacity: 1, scaleX: 1, duration: .9 }, 761.0);
+      add(".s16 .question", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .7 }, 764.0);
+      add(".s16 .footer", { opacity: 0 }, { opacity: 1, duration: .6 }, 771.0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

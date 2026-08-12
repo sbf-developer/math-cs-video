@@ -1,0 +1,10 @@
+# HyperFrames temporary render transactions
+renders/.video.hf-transaction-*/
+
+# Intermediate chapter encodes; the assembled delivery is renders/video.mp4
+renders/chapter-*.mp4
+
+# Local preview/build caches
+node_modules/
+dist/
+.hyperframes/

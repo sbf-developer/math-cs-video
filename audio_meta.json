@@ -1,0 +1,9 @@
+{
+  "tts_provider": "edge-tts",
+  "voice_id": "en-US-GuyNeural",
+  "voice_settings": {"rate": "-8%", "language": "en-US"},
+  "bgm": null,
+  "voices": [{"id": "full", "path": "assets/voice/full-voiceover.wav", "duration_s": 804.072, "words": []}],
+  "sfx": [],
+  "total_duration_s": 804.072
+}

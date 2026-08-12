@@ -1,0 +1,17 @@
+{"id":"voice_001","type":"voice","path":"assets/voice/01.mp3","source":"existing","description":"01","duration":39.7,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_002","type":"voice","path":"assets/voice/02.mp3","source":"existing","description":"02","duration":38.7,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_003","type":"voice","path":"assets/voice/03.mp3","source":"existing","description":"03","duration":41.3,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_004","type":"voice","path":"assets/voice/04.mp3","source":"existing","description":"04","duration":45.4,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_005","type":"voice","path":"assets/voice/05.mp3","source":"existing","description":"05","duration":59.4,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_006","type":"voice","path":"assets/voice/06.mp3","source":"existing","description":"06","duration":52.2,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_007","type":"voice","path":"assets/voice/07.mp3","source":"existing","description":"07","duration":50.8,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_008","type":"voice","path":"assets/voice/08.mp3","source":"existing","description":"08","duration":46.6,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_009","type":"voice","path":"assets/voice/09.mp3","source":"existing","description":"09","duration":54.8,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_010","type":"voice","path":"assets/voice/10.mp3","source":"existing","description":"10","duration":52.7,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_011","type":"voice","path":"assets/voice/11.mp3","source":"existing","description":"11","duration":55.1,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_012","type":"voice","path":"assets/voice/12.mp3","source":"existing","description":"12","duration":50.2,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_013","type":"voice","path":"assets/voice/13.mp3","source":"existing","description":"13","duration":51.6,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_014","type":"voice","path":"assets/voice/14.mp3","source":"existing","description":"14","duration":60.3,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_015","type":"voice","path":"assets/voice/15.mp3","source":"existing","description":"15","duration":57.7,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_016","type":"voice","path":"assets/voice/16.mp3","source":"existing","description":"16","duration":47.5,"provenance":{"provider":"local","adopted":true}}
+{"id":"voice_017","type":"voice","path":"assets/voice/full-voiceover.wav","source":"existing","description":"full voiceover","duration":804.1,"provenance":{"provider":"local","adopted":true}}
